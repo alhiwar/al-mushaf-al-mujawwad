@@ -1,350 +1,152 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081d32">
-<title>المصحف المجود</title>
-
+<title>المصحف المجود | تلاوات خاشعة</title>
 <style>
-:root {
-  --navy: #081d32;
-  --blue: #123552;
-  --gold: #e8bd63;
+:root{--navy:#081d32;--blue:#123552;--gold:#e8bd63;--muted:#d6e0e9}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#174465 0%,#081d32 65%);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1280px;margin:auto;padding:14px 18px 28px}
+.top{border:1px solid #a88747;border-radius:18px;background:#071b30d9;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px}
+.top a{color:#f8e5b9;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{text-align:center;padding:35px 10px 25px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:90px;height:90px;border:2px solid var(--gold);border-radius:26px;box-shadow:0 0 0 5px #e8bd631c;color:var(--gold);font-size:42px;margin-bottom:15px}
+.hero h1{font-size:clamp(36px,6vw,65px);color:var(--gold);margin:0 0 8px;text-shadow:0 3px 18px #000}
+.hero .subtitle{font-size:clamp(15px,2.5vw,21px);margin:0 0 17px}
+.credit{color:#f5d38b;line-height:1.9;font-size:15px}
+.columns{display:grid;grid-template-columns:250px minmax(0,1fr) 290px;gap:17px;align-items:start}
+.panel{border:1px solid #b18a49;border-radius:22px;background:#061b2edb;box-shadow:0 12px 35px #0004;overflow:hidden}
+.panel h2{margin:0;padding:17px;color:var(--gold);font-size:20px;text-align:center;border-bottom:1px solid #5a543f}
+.reciter{display:block;width:calc(100% - 22px);margin:11px;background:#12314a;color:#fff;border:1px solid #5d6e7b;border-radius:12px;padding:15px 10px;text-align:right}
+.reciter.active{border:2px solid var(--gold);background:#3a321f}
+.reciter:disabled{opacity:.5;cursor:not-allowed}
+.surah:disabled{opacity:.35;cursor:not-allowed}
+.reader-hint{font-size:12px;color:#f2d18e}
+.center{min-width:0}
+.quran-art{border:1px solid #8f784b;border-radius:24px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#234963,#0a233a);color:var(--gold);font-size:58px}
+.quran-art span{font-size:14px;color:#f0e4c7}
+.player{margin-top:16px;padding:23px}
+.player h2{border:0;padding:0 0 16px;font-size:25px}
+.player audio{width:100%;display:block;margin:8px 0 18px;min-height:54px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.buttons button,.buttons label{background:#143c5a;border:1px solid #b18a49;color:#fff;border-radius:11px;padding:11px 15px;cursor:pointer}
+.buttons button.primary{background:var(--gold);color:#0c2034;font-weight:bold}
+.buttons button:disabled{opacity:.4;cursor:not-allowed}
+.status{color:#e4e5e5;text-align:center;font-size:13px;line-height:1.8;min-height:40px;margin-top:13px}
+.status.error{color:#ffb8b8}
+.note{font-size:13px;color:#b7c7d6;line-height:1.8;margin-top:13px;text-align:center}
+.tools{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.tools button{background:#143c5a;color:#fff;border:1px solid #b18a49;padding:11px;border-radius:10px;flex:1}
+.search{width:calc(100% - 22px);margin:12px 11px 4px;padding:13px;border:1px solid #8296a5;border-radius:12px;background:#09243b;color:#fff;outline-offset:2px}
+.surahs{max-height:580px;overflow:auto;padding:10px}
+.surah{width:100%;text-align:right;padding:12px;margin-bottom:7px;border:1px solid #2d4d64;border-radius:10px;background:#09243b;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.surah.active{background:linear-gradient(90deg,#a7772f,#e8bd63);color:#091e32;font-weight:bold}
+.num{border:1px solid currentColor;border-radius:50%;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+.footer{text-align:center;color:#f3d08b;padding:27px 8px 4px;line-height:2;border-top:1px solid #69583e;margin-top:30px}
+.footer small{display:block;color:#e7e4da}
+.hidden{display:none}
+input[type=file]{display:none}
+@media(max-width:960px){
+.columns{grid-template-columns:1fr 1fr}
+.center{grid-column:1/-1;grid-row:1}
+.panel.reciters{grid-column:1}
+.panel.catalog{grid-column:2}
+.surahs{max-height:390px}
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  color: white;
-  background: radial-gradient(
-    ellipse at top, #174465, var(--navy) 65%
-  );
-  min-height: 100vh;
-}
-button, input { font: inherit; }
-button { cursor: pointer; }
-.container {
-  max-width: 1250px;
-  margin: auto;
-  padding: 16px;
-}
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 22px;
-  padding: 16px;
-  border: 1px solid #987b45;
-  border-radius: 15px;
-  background: #071b30;
-}
-nav a {
-  color: #f6d99c;
-  text-decoration: none;
-}
-header {
-  text-align: center;
-  padding: 35px 10px;
-}
-.logo {
-  width: 95px;
-  height: 95px;
-  margin: auto auto 18px;
-  border: 2px solid var(--gold);
-  border-radius: 24px;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  font-size: 48px;
-}
-h1 {
-  color: var(--gold);
-  font-size: clamp(35px, 6vw, 62px);
-  margin: 0 0 10px;
-}
-.subtitle {
-  font-size: 19px;
-}
-.credit {
-  color: #f5d38b;
-  line-height: 2;
-}
-.layout {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 250px;
-  gap: 18px;
-  align-items: start;
-}
-.panel {
-  background: #061b2e;
-  border: 1px solid #b18a49;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px #0004;
-}
-.panel h2 {
-  text-align: center;
-  color: var(--gold);
-  font-size: 21px;
-  padding: 17px;
-  margin: 0;
-  border-bottom: 1px solid #66563b;
-}
-.search {
-  display: block;
-  width: calc(100% - 24px);
-  margin: 12px;
-  padding: 12px;
-  border: 1px solid #7891a2;
-  border-radius: 10px;
-  background: #102d45;
-  color: white;
-}
-.surah-list {
-  padding: 10px;
-  max-height: 560px;
-  overflow-y: auto;
-}
-.surah {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 7px;
-  border: 1px solid #35546b;
-  border-radius: 9px;
-  background: #102d45;
-  color: white;
-  text-align: right;
-}
-.surah.active {
-  background: var(--gold);
-  color: #081d32;
-  font-weight: bold;
-}
-.number {
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  min-width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-}
-.center { min-width: 0; }
-.art {
-  min-height: 160px;
-  border: 1px solid #9d804e;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  background: radial-gradient(circle, #244e69, #0a233a);
-  color: var(--gold);
-  font-size: 58px;
-  margin-bottom: 18px;
-}
-.art small {
-  display: block;
-  font-size: 15px;
-  margin-top: -20px;
-}
-.player {
-  padding: 20px;
-  text-align: center;
-}
-.player h2 {
-  border: none;
-  font-size: 27px;
-}
-audio {
-  width: 100%;
-  margin: 15px 0;
-}
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
-}
-.controls button, .extras button {
-  border: 1px solid #a88951;
-  border-radius: 10px;
-  padding: 11px 13px;
-  color: white;
-  background: #143c5a;
-}
-.controls .play {
-  background: var(--gold);
-  color: #081d32;
-  font-weight: bold;
-}
-.controls button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-.extras {
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
-}
-.extras button { flex: 1; }
-.status {
-  font-size: 14px;
-  line-height: 1.8;
-  min-height: 45px;
-  margin-top: 14px;
-}
-.error { color: #ffb8b8; }
-.note {
-  font-size: 13px;
-  line-height: 1.9;
-  color: #c0cdd8;
-}
-.reader {
-  display: block;
-  width: calc(100% - 22px);
-  margin: 11px;
-  padding: 16px 10px;
-  text-align: right;
-  border: 1px solid #637a89;
-  border-radius: 11px;
-  background: #12314a;
-  color: white;
-}
-.reader.active {
-  border: 2px solid var(--gold);
-  background: #3a321f;
-}
-.reader:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-footer {
-  text-align: center;
-  color: #f3d08b;
-  line-height: 2;
-  padding: 25px 10px;
-  border-top: 1px solid #69583e;
-  margin-top: 35px;
-}
-@media (max-width: 950px) {
-  .layout { grid-template-columns: 1fr 1fr; }
-  .center { grid-column: 1 / -1; grid-row: 1; }
-}
-@media (max-width: 600px) {
-  .layout { grid-template-columns: 1fr; }
-  .center { grid-column: 1; grid-row: 1; }
-  .surah-list { max-height: 350px; }
-  .player { padding: 14px; }
-  .controls button { flex: 1; }
-  .art { min-height: 110px; }
+@media(max-width:600px){
+.wrap{padding:9px}
+.columns{grid-template-columns:1fr}
+.center,.panel.reciters,.panel.catalog{grid-column:1;grid-row:auto}
+.hero{padding:20px 0}
+.quran-art{min-height:100px}
+.player{padding:15px}
+.buttons button{flex:1}
+.top{gap:12px}
+.top a{font-size:12px}
+.surahs{max-height:350px}
 }
 </style>
 </head>
-
 <body>
-<div class="container">
-
-<nav>
-  <a href="#home">الرئيسية</a>
-  <a href="#catalog">السور</a>
-  <a href="#readers">القراء</a>
-  <a href="#player">المشغل</a>
+<div class="wrap">
+<nav class="top">
+<a href="#home">الرئيسية</a>
+<a href="#catalog">السور</a>
+<a href="#reciters">القراء</a>
+<a href="#player">المشغل</a>
 </nav>
-
-<header id="home">
-  <div class="logo" aria-label="شعار المصحف">۞</div>
-  <h1>المصحف المجود</h1>
-  <p class="subtitle">تلاوات خاشعة بأصوات كبار القراء</p>
-  <div class="credit">
-    إعداد وتصميم وإشراف<br>
-    <strong>جاسم محمد علي المعموري</strong>
-  </div>
-</header>
-
-<main class="layout">
-
-  <aside class="panel" id="catalog">
-    <h2>فهرس السور</h2>
-    <input
-      id="search"
-      class="search"
-      placeholder="ابحث عن سورة أو رقمها"
-      aria-label="البحث عن السور"
-    >
-    <div id="surahs" class="surah-list"></div>
-  </aside>
-
-  <section class="center">
-    <div class="art" aria-hidden="true">
-      <div>۞<small>استمع بخشوع وطمأنينة</small></div>
-    </div>
-
-    <div class="panel player" id="player">
-      <h2 id="now">سورة الفاتحة</h2>
-
-      <audio id="audio" controls preload="none"></audio>
-
-      <div class="controls">
-        <button id="prev">⏮ السابقة</button>
-        <button id="toggle" class="play">▶ تشغيل</button>
-        <button id="next">التالية ⏭</button>
-        <button id="repeat">↻ تكرار: لا</button>
-      </div>
-
-      <div id="status" class="status" role="status">
-        اختر سورة أو اضغط تشغيل.
-      </div>
-
-      <div class="extras">
-        <button id="autonext">الانتقال التلقائي: نعم</button>
-        <button id="favorite">☆ أضف للمفضلة</button>
-      </div>
-
-      <p class="note">
-        نسخة أولية لاختبار التلاوات المجودة.
-        يلزم الاتصال بالإنترنت للاستماع.
-        سيضاف الاستماع دون إنترنت في مرحلة لاحقة.
-      </p>
-    </div>
-  </section>
-
-  <aside class="panel" id="readers">
-    <h2>اختر القارئ</h2>
-    <button class="reader active">
-      الشيخ عبد الباسط عبد الصمد<br>
-      <small>المصحف المجود</small>
-    </button>
-    <button class="reader" disabled>
-      الشيخ محمد صديق المنشاوي<br>
-      <small>قريبًا</small>
-    </button>
-    <button class="reader" disabled>
-      الشيخ محمود خليل الحصري<br>
-      <small>قريبًا</small>
-    </button>
-  </aside>
-
-</main>
-
-<footer>
-  إعداد وتصميم وإشراف:
-  <strong>جاسم محمد علي المعموري</strong><br>
-  ونسألكم الدعاء<br>
-  <small>المصحف المجود — موقع للاستماع إلى القرآن الكريم</small>
-</footer>
-
+<header class="hero" id="home">
+<div class="mark" aria-label="شعار المصحف المجود">۞</div>
+<h1>المصحف المجود</h1>
+<p class="subtitle">تلاوات خاشعة بأصوات كبار القراء</p>
+<div class="credit">
+إعداد وتصميم وإشراف<br>
+<strong>جاسم محمد علي المعموري</strong>
 </div>
-
+</header>
+<main class="columns">
+<aside class="panel catalog" id="catalog">
+<h2>فهرس السور</h2>
+<input class="search" id="search" placeholder="ابحث عن سورة أو رقمها" aria-label="البحث عن السور">
+<div class="surahs" id="surahs"></div>
+</aside>
+<section class="center">
+<div class="quran-art" aria-hidden="true">۞<span>استمع بخشوع وطمأنينة</span></div>
+<div class="panel player" id="player">
+<h2 id="now">سورة الفاتحة</h2>
+<audio id="audio" controls preload="none" playsinline></audio>
+<div class="buttons">
+<button id="prev">⏮ السابقة</button>
+<button class="primary" id="toggle">▶ تشغيل</button>
+<button id="next">التالية ⏭</button>
+<button id="repeat">↻ تكرار: لا</button>
+</div>
+<div class="status" id="status" role="status" aria-live="polite">
+اختر سورة أو اضغط تشغيل. يلزم الإنترنت للاستماع من الموقع.
+</div>
+<div class="tools">
+<button id="autonext">الانتقال التلقائي: نعم</button>
+<button id="favorite">☆ أضف للمفضلة</button>
+</div>
+<div class="note">
+التلاوات المجودة فقط. تظهر السور المتاحة لكل قارئ وفق بيانات المصدر.
+يلزم الإنترنت للاستماع؛ الاستضافة المستقلة والتنزيل لاحقًا بعد التحقق من الحقوق.
+</div>
+</div>
+</section>
+<aside class="panel reciters" id="reciters">
+<h2>اختر القارئ</h2>
+<div id="reader-buttons">
+<button class="reciter active" type="button">
+الشيخ عبد الباسط عبد الصمد<br>
+<small>المصحف المجود — جاهز للاستماع</small>
+</button>
+</div>
+<p class="note" id="library-status" style="padding:0 14px">
+جارٍ التحقق من بيانات بقية القراء…
+</p>
+<button class="reciter" id="reload-readers" type="button">
+تحديث قائمة القراء
+</button>
+</aside>
+</main>
+<footer class="footer">
+إعداد وتصميم وإشراف:
+<strong>جاسم محمد علي المعموري</strong><br>
+ونسألكم الدعاء
+<small>المصحف المجود — موقع للاستماع إلى التلاوات القرآنية</small>
+</footer>
+</div>
 <script>
 "use strict";
 
-const names = [
+const names=[
 "الفاتحة","البقرة","آل عمران","النساء","المائدة",
 "الأنعام","الأعراف","الأنفال","التوبة","يونس",
 "هود","يوسف","الرعد","إبراهيم","الحجر",
@@ -370,194 +172,306 @@ const names = [
 "المسد","الإخلاص","الفلق","الناس"
 ];
 
-const audio = document.getElementById("audio");
-const now = document.getElementById("now");
-const statusBox = document.getElementById("status");
-const surahList = document.getElementById("surahs");
-const search = document.getElementById("search");
-const toggle = document.getElementById("toggle");
-const prev = document.getElementById("prev");
-const next = document.getElementById("next");
-const favorite = document.getElementById("favorite");
+const API='https://www.mp3quran.net/api/v3/reciters?language=ar';
 
-let current = 0;
-let repeat = false;
-let autoNext = true;
-let favorites = new Set();
+const readers=[
+ {key:'basit',name:'عبد الباسط عبد الصمد',aliases:['عبدالباسط عبدالصمد','عبد الباسط عبد الصمد']},
+ {key:'minshawi',name:'محمد صديق المنشاوي',aliases:['محمد صديق المنشاوي']},
+ {key:'husary',name:'محمود خليل الحصري',aliases:['محمود خليل الحصري']},
+ {key:'banna',name:'محمود علي البنا',aliases:['محمود علي البنا']},
+ {key:'mustafa',name:'مصطفى إسماعيل',aliases:['مصطفى إسماعيل','مصطفى اسماعيل']}
+];
 
-try {
-  const saved = JSON.parse(
-    localStorage.getItem("quran-favorites") || "[]"
-  );
-  if (Array.isArray(saved)) favorites = new Set(saved);
-} catch (error) {}
+const el=id=>document.getElementById(id);
+const audio=el('audio');
+let selected=0,current=0,repeat=false,autonext=true,playRequest=0;
+let favorites=new Set();
 
-function audioUrl(index) {
-  const number = String(index + 1).padStart(3, "0");
-  return "https://server13.mp3quran.net/basit_mjwd/"
-    + number + ".mp3";
+try{
+ const stored=JSON.parse(localStorage.getItem('quran-favorites')||'[]');
+ if(Array.isArray(stored))favorites=new Set(stored);
+}catch(e){}
+
+function normalize(v){
+ return String(v||'')
+ .replace(/[\s\u064b-\u065f\u0670]/g,'')
+ .replace(/[أإآ]/g,'ا')
+ .replace(/ى/g,'ي');
 }
 
-function message(text, isError = false) {
-  statusBox.textContent = text;
-  statusBox.classList.toggle("error", isError);
+function safeServer(v){
+ try{
+  const u=new URL(v);
+  return u.protocol==='https:'?u.href.replace(/\/?$/,'/'):null;
+ }catch(e){return null}
 }
 
-function renderSurahs() {
-  const query = search.value.trim();
-  surahList.replaceChildren();
-
-  names.forEach((name, index) => {
-    const number = String(index + 1);
-
-    if (
-      query &&
-      !name.includes(query) &&
-      !number.includes(query)
-    ) return;
-
-    const button = document.createElement("button");
-    button.className =
-      "surah" + (index === current ? " active" : "");
-
-    const title = document.createElement("span");
-    title.textContent = "سورة " + name;
-
-    const badge = document.createElement("span");
-    badge.className = "number";
-    badge.textContent = number;
-
-    button.append(title, badge);
-    button.addEventListener("click", () => selectSurah(index));
-
-    surahList.appendChild(button);
-  });
+function digits(v){
+ return String(v||'').split(',').map(Number)
+ .filter(n=>Number.isInteger(n)&&n>=1&&n<=114);
 }
 
-function updateFavorite() {
-  favorite.textContent = favorites.has(current)
-    ? "★ إزالة من المفضلة"
-    : "☆ أضف للمفضلة";
+function isMujawwad(m){
+ return /مجود|mujawwad/i.test(String(m.name||''));
 }
 
-function selectSurah(index, shouldPlay = true) {
-  if (index < 0 || index >= names.length) return;
+function statusMessage(t,error=false){
+ el('status').textContent=t;
+ el('status').classList.toggle('error',error);
+}
 
-  audio.pause();
-  current = index;
-  audio.src = audioUrl(current);
+function currentReader(){return readers[selected]}
+function currentMoshaf(){return currentReader().moshaf}
+
+function available(i){
+ const m=currentMoshaf();
+ return !m||m.available.includes(i+1);
+}
+
+function surahUrl(i){
+ const m=currentMoshaf();
+ if(m){
+  if(!available(i))return null;
+  return m.server+String(i+1).padStart(3,'0')+'.mp3';
+ }
+ if(selected===0){
+  return 'https://server13.mp3quran.net/basit_mjwd/'
+   +String(i+1).padStart(3,'0')+'.mp3';
+ }
+ return null;
+}
+
+function renderSurahs(){
+ const q=el('search').value.trim();
+ const root=el('surahs');
+ root.replaceChildren();
+ names.forEach((n,i)=>{
+  if(q&&!n.includes(q)&&!String(i+1).includes(q))return;
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='surah'+(i===current?' active':'');
+  b.disabled=!available(i);
+  const a=document.createElement('span');
+  a.textContent='سورة '+n+(b.disabled?' — غير متاحة':'');
+  const num=document.createElement('span');
+  num.className='num';
+  num.textContent=i+1;
+  b.append(a,num);
+  b.onclick=()=>selectSurah(i,true);
+  root.append(b);
+ });
+}
+
+function updateFavorite(){
+ el('favorite').textContent=favorites.has(current)
+  ?'★ إزالة من المفضلة':'☆ أضف للمفضلة';
+}
+
+function updateButtons(){
+ el('prev').disabled=!findAdjacent(-1);
+ el('next').disabled=!findAdjacent(1);
+}
+
+function findAdjacent(dir){
+ for(let i=current+dir;i>=0&&i<114;i+=dir)
+  if(available(i))return i;
+ return null;
+}
+
+function selectSurah(i,play=false){
+ if(i<0||i>=114||!available(i))return;
+ playRequest++;
+ audio.pause();
+ current=i;
+ const src=surahUrl(i);
+ audio.removeAttribute('src');
+ audio.load();
+ if(src){
+  audio.src=src;
   audio.load();
-
-  now.textContent = "سورة " + names[current];
-  prev.disabled = current === 0;
-  next.disabled = current === names.length - 1;
-
-  renderSurahs();
-  updateFavorite();
-
-  try {
-    localStorage.setItem("quran-last", String(current));
-  } catch (error) {}
-
-  message("تم اختيار سورة " + names[current]);
-
-  if (shouldPlay) startAudio();
+ }
+ el('now').textContent='سورة '+names[i]+' — '+currentReader().name;
+ updateFavorite();
+ renderSurahs();
+ updateButtons();
+ try{
+  localStorage.setItem('quran-last',String(i));
+  localStorage.setItem('quran-reader',currentReader().key);
+ }catch(e){}
+ statusMessage('تم اختيار سورة '+names[i]+' بصوت '+currentReader().name);
+ if(play)startAudio();
 }
 
-async function startAudio() {
-  message("جاري تحميل سورة " + names[current] + "…");
-
-  try {
-    await audio.play();
-    message("تعمل الآن سورة " + names[current]);
-  } catch (error) {
-    message(
-      "تعذر بدء التشغيل. يرجى اختبار رابط التسجيل " +
-      "واتصال الإنترنت بعد نشر الموقع.",
-      true
-    );
-  }
+async function startAudio(){
+ if(!audio.getAttribute('src')){
+  statusMessage('لا يوجد تسجيل متاح لهذه السورة.',true);
+  return;
+ }
+ const request=++playRequest;
+ statusMessage('جارٍ تحميل التلاوة…');
+ try{
+  await audio.play();
+  if(request===playRequest)
+   statusMessage('تعمل الآن سورة '+names[current]+' بصوت '+currentReader().name);
+ }catch(e){
+  if(request===playRequest)
+   statusMessage('تعذر تشغيل هذا التسجيل. قد يكون خادم الصوت غير متاح أو يمنع التشغيل.',true);
+ }
 }
 
-toggle.addEventListener("click", () => {
-  if (audio.paused) startAudio();
-  else audio.pause();
-});
+function renderReaders(){
+ const root=el('reader-buttons');
+ root.replaceChildren();
+ readers.forEach((r,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='reciter'+(selected===i?' active':'');
+  b.disabled=i!==0&&!r.moshaf;
+  const small=document.createElement('small');
+  small.textContent=r.moshaf
+   ?'المصحف المجود — '+r.moshaf.available.length+' سورة متاحة'
+   :i===0?'المصحف المجود — المصدر العامل'
+   :'جارٍ التحقق من بيانات المصحف المجود';
+  b.textContent='الشيخ '+r.name;
+  b.append(document.createElement('br'),small);
+  b.onclick=()=>chooseReader(i);
+  root.append(b);
+ });
+}
 
-audio.addEventListener("play", () => {
-  toggle.textContent = "⏸ إيقاف مؤقت";
-});
+function chooseReader(i){
+ if(i!==0&&!readers[i].moshaf)return;
+ selected=i;
+ renderReaders();
+ let target=available(current)?current:null;
+ if(target===null){
+  target=names.findIndex((_,j)=>available(j));
+ }
+ if(target>=0)selectSurah(target,false);
+ else statusMessage('لا تتوفر سور مؤكدة لهذا القارئ.',true);
+}
 
-audio.addEventListener("pause", () => {
-  toggle.textContent = "▶ تشغيل";
-});
-
-audio.addEventListener("error", () => {
-  if (audio.getAttribute("src")) {
-    message(
-      "تعذر تحميل التسجيل من خادم الصوت الخارجي.",
-      true
-    );
+async function loadReaders(){
+ el('library-status').textContent='جارٍ تحميل فهرس المصاحف المجودة…';
+ try{
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  let response;
+  try{
+   response=await fetch(API,{signal:controller.signal,cache:'no-store'});
+  }finally{
+   clearTimeout(timeout);
   }
-});
-
-audio.addEventListener("ended", () => {
-  if (repeat) return;
-
-  if (autoNext && current < names.length - 1) {
-    selectSurah(current + 1);
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.reciters))
+   throw Error('صيغة البيانات غير متوقعة');
+  let found=1;
+  for(const r of readers){
+   const record=data.reciters.find(x=>
+    r.aliases.some(a=>normalize(a)===normalize(x.name))
+   );
+   if(!record)continue;
+   const options=(record.moshaf||[])
+    .filter(isMujawwad)
+    .map(m=>({
+     name:m.name,
+     server:safeServer(m.server),
+     available:[...new Set(digits(m.surah_list))].sort((a,b)=>a-b)
+    }))
+    .filter(m=>m.server&&m.available.length);
+   if(options.length){
+    options.sort((a,b)=>b.available.length-a.available.length);
+    if(r.key!=='basit'){
+     r.moshaf=options[0];
+     found++;
+    }
+   }
   }
+  el('library-status').textContent=
+   found+' من 5 قراء: يتوفر مصدر تشغيل أو بيانات مصاحف مجودة. اختيار القارئ لا يضمن عمل كل رابط حتى اختباره.';
+  renderReaders();
+  if(selected===0){
+   const old=current;
+   selectSurah(
+    available(old)?old:names.findIndex((_,i)=>available(i)),
+    false
+   );
+  }
+ }catch(e){
+  el('library-status').textContent=
+   'تعذر جلب بيانات القراء حاليًا؛ يبقى تشغيل عبد الباسط عبر الرابط الذي اختبرناه متاحًا. يمكنك إعادة المحاولة.';
+  renderReaders();
+ }
+}
+
+el('toggle').onclick=()=>audio.paused?startAudio():audio.pause();
+
+audio.addEventListener('play',()=>{
+ el('toggle').textContent='⏸ إيقاف مؤقت';
 });
 
-prev.addEventListener("click", () => {
-  selectSurah(current - 1);
+audio.addEventListener('pause',()=>{
+ el('toggle').textContent='▶ تشغيل';
 });
 
-next.addEventListener("click", () => {
-  selectSurah(current + 1);
+audio.addEventListener('error',()=>{
+ if(audio.getAttribute('src'))
+  statusMessage('تعذر تحميل التسجيل من الخادم الخارجي.',true);
 });
 
-document.getElementById("repeat")
-  .addEventListener("click", function () {
-    repeat = !repeat;
-    audio.loop = repeat;
-    this.textContent = "↻ تكرار: " + (repeat ? "نعم" : "لا");
-  });
-
-document.getElementById("autonext")
-  .addEventListener("click", function () {
-    autoNext = !autoNext;
-    this.textContent = "الانتقال التلقائي: "
-      + (autoNext ? "نعم" : "لا");
-  });
-
-favorite.addEventListener("click", () => {
-  if (favorites.has(current)) favorites.delete(current);
-  else favorites.add(current);
-
-  try {
-    localStorage.setItem(
-      "quran-favorites",
-      JSON.stringify([...favorites])
-    );
-  } catch (error) {}
-
-  updateFavorite();
+audio.addEventListener('ended',()=>{
+ if(!repeat&&autonext){
+  const n=findAdjacent(1);
+  if(n!==null)selectSurah(n,true);
+ }
 });
 
-search.addEventListener("input", renderSurahs);
+el('prev').onclick=()=>{
+ const n=findAdjacent(-1);
+ if(n!==null)selectSurah(n,true);
+};
 
-let last = 0;
-try {
-  last = Number(localStorage.getItem("quran-last") || 0);
-} catch (error) {}
+el('next').onclick=()=>{
+ const n=findAdjacent(1);
+ if(n!==null)selectSurah(n,true);
+};
 
+el('repeat').onclick=()=>{
+ repeat=!repeat;
+ audio.loop=repeat;
+ el('repeat').textContent='↻ تكرار: '+(repeat?'نعم':'لا');
+};
+
+el('autonext').onclick=()=>{
+ autonext=!autonext;
+ el('autonext').textContent='الانتقال التلقائي: '+(autonext?'نعم':'لا');
+};
+
+el('favorite').onclick=()=>{
+ favorites.has(current)
+  ?favorites.delete(current)
+  :favorites.add(current);
+ try{
+  localStorage.setItem('quran-favorites',JSON.stringify([...favorites]));
+ }catch(e){}
+ updateFavorite();
+};
+
+el('search').oninput=renderSurahs;
+el('reload-readers').onclick=loadReaders;
+
+let last=0;
+try{
+ last=Number(localStorage.getItem('quran-last')||0);
+}catch(e){}
+
+renderReaders();
 selectSurah(
-  Number.isInteger(last) && last >= 0 && last < 114
-    ? last : 0,
-  false
+ Number.isInteger(last)&&last>=0&&last<114?last:0,
+ false
 );
+loadReaders();
 </script>
-
 </body>
 </html>
